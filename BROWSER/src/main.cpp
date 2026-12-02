@@ -7,6 +7,7 @@
 #include "../include/BrowserPageList.h"
 #include "../include/BrowserCircularList.h"
 #include "../include/BrowserDoublyList.h"
+#include "../include/BrowserBST.h"
 
 using namespace std;
 
@@ -18,6 +19,7 @@ int main()
     BrowserPageList pages;
     BrowserCircularList circularPages;
     BrowserDoublyList doublyPages;
+    BrowserBST bst;
 
     int choice, priority;
     string url, task;
@@ -72,7 +74,16 @@ int main()
         cout << "33. Check Doubly List IsEmpty\n";
         cout << "34. Check Doubly List IsNotEmpty\n";
 
-        cout << "\n35. Exit\n";
+        cout << "\n--- LAB 8: BINARY SEARCH TREE ---\n";
+        cout << "35. Insert Browser Page in BST\n";
+        cout << "36. Search Browser Page in BST\n";
+        cout << "37. Display Pages in Sorted Order (Inorder)\n";
+        cout << "38. Display Preorder Traversal\n";
+        cout << "39. Display Postorder Traversal\n";
+        cout << "40. Check BST IsEmpty\n";
+
+        cout << "\n41. Exit\n";
+
         cout << "\nEnter your choice: ";
         cin >> choice;
 
@@ -247,6 +258,34 @@ int main()
             break;
 
         case 35:
+            cout << "Enter website URL: ";
+            cin >> url;
+            bst.InsertPage(url);
+            break;
+
+        case 36:
+            cout << "Enter URL to search: ";
+            cin >> url;
+            bst.SearchPage(url);
+            break;
+
+        case 37:
+            bst.DisplayInorder();
+            break;
+
+        case 38:
+            bst.DisplayPreorder();
+            break;
+
+        case 39:
+            bst.DisplayPostorder();
+            break;
+
+        case 40:
+            cout << (bst.IsEmpty() ? "BST is empty.\n" : "BST is not empty.\n");
+            break;
+
+        case 41:
             cout << "Exiting Browser Back Button...\n";
             break;
 
@@ -254,7 +293,7 @@ int main()
             cout << "Invalid choice! Try again.\n";
         }
 
-    } while (choice != 35);
+    } while (choice != 41);
 
     return 0;
 }
