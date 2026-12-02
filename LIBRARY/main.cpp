@@ -1,13 +1,17 @@
+
 #include <iostream>
 #include <string>
-#include "../include/Stack.h"
-#include "../include/Queue.h"
-#include "../include/BookRequestNode.h"
-#include "../include/PriorityQueue.h"
-#include "../include/PriorityRequestNode.h"
-#include "../include/BookList.h"
-#include "../include/CircularBookList.h"
-#include "../include/BorrowingSession.h"
+#include <limits>
+
+#include "./include/Stack.h"
+#include "./include/Queue.h"
+#include "./include/BookRequestNode.h"
+#include "./include/PriorityQueue.h"
+#include "./include/PriorityRequestNode.h"
+#include "./include/BookList.h"
+#include "./include/CircularBookList.h"
+#include "./include/BorrowingSession.h"
+#include "./include/BinarySearchTree.h"
 
 using namespace std;
 
@@ -482,7 +486,89 @@ void runBorrowingSessionSystem()
     } while (choice != 9);
 }
 
-// MAIN MENU: LAB 1 TO LAB 6
+// LAB 8: BINARY SEARCH TREE SYSTEM
+void runBinarySearchTreeSystem()
+{
+    BinarySearchTree books;
+
+    int choice, id;
+    string title;
+
+    do
+    {
+        cout << "\n========================================\n";
+        cout << "       BINARY SEARCH TREE SYSTEM\n";
+        cout << "========================================\n";
+        cout << "1. Insert New Book\n";
+        cout << "2. Search Book by ID\n";
+        cout << "3. Display Books in Ascending Order (Inorder)\n";
+        cout << "4. Display Preorder Traversal\n";
+        cout << "5. Display Postorder Traversal\n";
+        cout << "6. Find Book with Smallest ID\n";
+        cout << "7. Find Book with Largest ID\n";
+        cout << "8. Exit to Main Menu\n";
+
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            cout << "Enter Book ID: ";
+            cin >> id;
+
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+            cout << "Enter Book Title: ";
+            getline(cin, title);
+
+            books.Insert(id, title);
+            break;
+
+        case 2:
+            cout << "Enter Book ID to Search: ";
+            cin >> id;
+
+            books.Search(id);
+            break;
+
+        case 3:
+            cout << "\nBooks in Ascending Order:\n";
+            books.InOrder();
+            break;
+
+        case 4:
+            cout << "\nPreorder Traversal:\n";
+            books.PreOrder();
+            break;
+
+        case 5:
+            cout << "\nPostorder Traversal:\n";
+            books.PostOrder();
+            break;
+
+        case 6:
+            cout << "\nBook with Smallest ID:\n";
+            books.FindMinimum();
+            break;
+
+        case 7:
+            cout << "\nBook with Largest ID:\n";
+            books.FindMaximum();
+            break;
+
+        case 8:
+            cout << "Returning to Main Menu...\n";
+            break;
+
+        default:
+            cout << "Invalid Choice!\n";
+        }
+
+    } while (choice != 8);
+}
+
+// MAIN MENU: LAB 1 TO LAB 8
 int main()
 {
     Stack books;
@@ -498,7 +584,8 @@ int main()
         cout << "4. Lab 4 - Library Book Collection System\n";
         cout << "5. Lab 5 - Circular Linked List System\n";
         cout << "6. Lab 6 - Student Borrowing Session System\n";
-        cout << "7. Exit\n";
+        cout << "7. Lab 8 - Binary Search Tree System\n";
+        cout << "8. Exit\n";
 
         cout << "\nEnter your choice: ";
         cin >> choice;
@@ -617,7 +704,12 @@ int main()
             runBorrowingSessionSystem();
             break;
 
+        // LAB 8
         case 7:
+            runBinarySearchTreeSystem();
+            break;
+
+        case 8:
             cout << "Program Exited!\n";
             break;
 
@@ -625,7 +717,7 @@ int main()
             cout << "Invalid Choice!\n";
         }
 
-    } while (choice != 7);
+    } while (choice != 8);
 
     return 0;
 }
